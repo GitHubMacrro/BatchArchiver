@@ -1,0 +1,31 @@
+批量解压缩与压缩工具
+======================
+
+一、绿色版使用
+  整个文件夹即为完整程序，无需安装。
+  双击「批量解压缩与压缩.exe」即可使用图形界面。
+  运行环境：Windows 10+（需 .NET Framework 4.8，Win10 较新版本已自带）。
+  本版本为单文件，内置全部依赖与 7-Zip，仅两个 exe 即可运行。
+
+二、功能说明
+  支持格式：解压 7z/zip/rar/tar/gz/bz2/xz 等（rar 为只读）；压缩仅支持 7z/zip。
+  - 批量解压：多压缩包 → 各自同名文件夹
+  - 批量压缩：多文件夹/文件 → 每个源单独成包
+  - 格式转换：zip 转 7z 等（双击任务列表项可编辑，选"转换格式"）
+  - 并行处理：可调并行数，自动防同名冲突
+  - 断点续传：任务与设置自动保存，重开恢复
+
+三、命令行用法（ArchiveTool.CLI.exe 单文件）
+  ArchiveTool.CLI.exe compress "文件夹" -f 7z -o 输出目录
+  ArchiveTool.CLI.exe extract "*.7z" -o 输出目录
+  ArchiveTool.CLI.exe convert "*.zip" -f 7z
+  详细帮助：ArchiveTool.CLI.exe --help
+
+四、内置 7-Zip
+  本工具内置 7-Zip 26.02（7z.exe + 7z.dll），运行时自动释放到本地数据目录。
+  7-Zip 由 Igor Pavlov 开发，按 LGPL 许可发布，详见 License-7zip.txt。
+
+五、配置与日志
+  程序设置与任务列表保存在 %AppData%\批量解压缩与压缩\ 下，删除该目录即可恢复默认。
+  运行日志保存在程序目录下 logs\ 文件夹。
+  7-Zip 运行时释放到 %LocalAppData%\ArchiveTool\ 下。

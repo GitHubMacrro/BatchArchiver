@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <RootNamespace>ArchiveTool.GUI</RootNamespace>
+    <AssemblyName>鎵归噺瑙ｅ帇缂╀笌鍘嬬缉</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArchiveTool.Core\ArchiveTool.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\tools\7z.exe" LogicalName="SevenZip.exe" />
+    <EmbeddedResource Include="..\..\tools\7z.dll" LogicalName="SevenZip.dll" />
+    <None Include="..\..\tools\License-7zip.txt" Link="License-7zip.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Costura.Fody" Version="6.2.0"><PrivateAssets>all</PrivateAssets></PackageReference>
+    <PackageReference Include="System.Resources.Extensions" Version="10.0.10" />
+  </ItemGroup>
+
+</Project>
+
+
